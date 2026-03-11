@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #040913;
+  --color-surface: #08111f;
+  --color-panel: rgba(9, 18, 33, 0.84);
+  --color-panel-strong: rgba(12, 24, 43, 0.96);
+  --color-card: #0f1d33;
+  --color-line: rgba(210, 228, 244, 0.14);
+  --color-line-strong: rgba(210, 228, 244, 0.28);
+  --color-text: #f5f9ff;
+  --color-muted: #95a8bc;
+  --color-accent: #dcecff;
+  --color-accent-soft: #b9dbff;
+  --color-highlight: #7ac8ff;
+  --shadow-panel: 0 28px 80px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(122, 200, 255, 0.12), transparent 34%),
+    radial-gradient(circle at 80% 20%, rgba(220, 236, 255, 0.09), transparent 22%),
+    linear-gradient(180deg, #030913 0%, #07101d 42%, #091221 100%);
+  color: var(--color-text);
+  font-family: var(--font-body), sans-serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(220, 236, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 236, 255, 0.04) 1px, transparent 1px);
+  background-size: 88px 88px;
+  content: "";
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.52), transparent 88%);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+::selection {
+  background: rgba(122, 200, 255, 0.35);
+  color: var(--color-text);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .site-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-[var(--color-accent-soft)];
+    border-color: var(--color-line-strong);
+    background: rgba(220, 236, 255, 0.06);
+  }
+
+  .panel {
+    @apply rounded-[28px] border backdrop-blur-xl;
+    border-color: var(--color-line);
+    background: var(--color-panel);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .panel-strong {
+    @apply rounded-[32px] border backdrop-blur-xl;
+    border-color: var(--color-line-strong);
+    background: var(--color-panel-strong);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-[#04111d];
+    background: linear-gradient(135deg, #f6fbff 0%, #d8ecff 58%, #9dd2ff 100%);
+    box-shadow: 0 10px 36px rgba(122, 200, 255, 0.28);
+  }
+
+  .button-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(122, 200, 255, 0.34);
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold text-[var(--color-text)];
+    border-color: var(--color-line-strong);
+    background: rgba(220, 236, 255, 0.03);
+  }
+
+  .button-secondary:hover {
+    background: rgba(220, 236, 255, 0.08);
+  }
+
+  .section-heading {
+    @apply max-w-3xl text-3xl leading-tight sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply max-w-2xl text-base leading-7 text-[var(--color-muted)] sm:text-lg;
+  }
+}
